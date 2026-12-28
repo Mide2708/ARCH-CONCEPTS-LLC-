@@ -151,6 +151,28 @@
     .info-stack { display: grid; gap: 0.9rem; }
     .info-label { display: block; color: var(--accent); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
 
+    .thank-you-view {
+      display: none;
+      max-width: 680px;
+      margin: 3.5rem auto;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+    }
+    .thank-you-view.active { display: block; }
+    .thank-you-view .summary-box {
+      margin: 1.4rem 0;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      text-align: left;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
     footer { border-top: 1px solid var(--border); padding: 2.2rem 0; color: var(--text-muted); font-size: 0.88rem; }
     .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
 
@@ -188,172 +210,187 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <span class="eyebrow">Recreational Dance &amp; Fitness · Brea, CA</span>
-      <h1>Movement, Elevated.</h1>
-      <p>High-energy recreational dance, cardio dance fitness, and conditioning built for confidence, rhythm, and consistency—with zero audition pressure.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Book a Trial Class</a>
-        <a href="#schedule" class="btn btn-glass">View Schedule</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong>All Levels</strong><span>Beginner-friendly cues &amp; options</span></div>
-        <div class="stat"><strong>18+ / wk</strong><span>Evening &amp; weekend sessions</span></div>
-        <div class="stat"><strong>45–60 min</strong><span>Dance, cardio &amp; mobility</span></div>
-        <div class="stat"><strong>Unit 501</strong><span>700 E. Birch St, Brea, CA 92822</span></div>
+    <section class="thank-you-view" id="thankYouView" aria-live="polite">
+      <span class="kicker" style="color: var(--ok);">Submission Received</span>
+      <h2 style="margin-top: 0.4rem;">Thank You for Submitting</h2>
+      <p style="color: var(--text-muted); margin-top: 0.5rem;">
+        Your reservation or inquiry has been sent to <strong>ARCH CONCEPTS, LLC</strong>. We will follow up via email shortly.
+      </p>
+      <div class="summary-box" id="thankYouSummary"></div>
+      <div class="hero-actions" style="margin-top: 1.5rem;">
+        <button type="button" class="btn btn-primary" id="backToSiteBtn">Back to Website</button>
+        <a href="#contact" class="btn btn-glass" id="sendAnotherBtn">Send Another Inquiry</a>
       </div>
     </section>
 
-    <section id="programs">
-      <div class="section-head">
-        <span class="kicker">Programs</span>
-        <h2>Curated Tracks</h2>
-        <p>Start with one style or combine tracks throughout the week.</p>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <span class="badge">01</span>
-          <h3>Recreational Dance</h3>
-          <p>Welcoming choreography focused on musicality, groove, and clean foundations.</p>
-        </article>
-        <article class="card">
-          <span class="badge">02</span>
-          <h3>Dance Fitness</h3>
-          <p>Cardio-forward combos set to high-energy playlists for stamina and mood.</p>
-        </article>
-        <article class="card">
-          <span class="badge">03</span>
-          <h3>Conditioning &amp; Flow</h3>
-          <p>Mobility, core strength, and recovery to support fluid movement.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="schedule">
-      <div class="section-head">
-        <span class="kicker">Schedule</span>
-        <h2>Weekly Classes</h2>
-        <p>Filter by track or click Reserve to pre-fill your spot request.</p>
-      </div>
-      <div class="filters">
-        <button type="button" class="chip active" data-filter="all">All</button>
-        <button type="button" class="chip" data-filter="Recreational Dance">Recreational Dance</button>
-        <button type="button" class="chip" data-filter="Dance Fitness">Dance Fitness</button>
-        <button type="button" class="chip" data-filter="Conditioning & Flow">Conditioning &amp; Flow</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Day &amp; Time</th><th>Class</th><th>Instructor</th><th>Level</th><th></th></tr>
-          </thead>
-          <tbody id="scheduleBody">
-            <tr data-category="Dance Fitness"><td>Mon · 6:00 PM</td><td>Pulse Groove Cardio</td><td>Maya Lin</td><td>All Levels</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Dance Fitness" data-slot="Mon 6:00 PM — Pulse Groove Cardio">Reserve</button></td></tr>
-            <tr data-category="Recreational Dance"><td>Tue · 7:00 PM</td><td>Foundations &amp; Footwork</td><td>Devon Brooks</td><td>Beginner Friendly</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Recreational Dance" data-slot="Tue 7:00 PM — Foundations &amp; Footwork">Reserve</button></td></tr>
-            <tr data-category="Conditioning & Flow"><td>Wed · 5:45 PM</td><td>Sculpt, Stretch &amp; Align</td><td>Elena Ortiz</td><td>All Levels</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Conditioning & Flow" data-slot="Wed 5:45 PM — Sculpt, Stretch &amp; Align">Reserve</button></td></tr>
-            <tr data-category="Recreational Dance"><td>Thu · 7:15 PM</td><td>Commercial &amp; Rhythm Lab</td><td>Devon Brooks</td><td>Open / Improvers</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Recreational Dance" data-slot="Thu 7:15 PM — Commercial &amp; Rhythm Lab">Reserve</button></td></tr>
-            <tr data-category="Dance Fitness"><td>Sat · 10:00 AM</td><td>Weekend Sweat &amp; Sound</td><td>Maya Lin</td><td>All Levels</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Dance Fitness" data-slot="Sat 10:00 AM — Weekend Sweat &amp; Sound">Reserve</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="passes">
-      <div class="section-head">
-        <span class="kicker">Passes</span>
-        <h2>Flexible Access</h2>
-        <p><label><input type="checkbox" id="bundleToggle" /> Show 15% multi-month / bundle estimate</label></p>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <span class="badge">Drop-In</span>
-          <h3>Single Session</h3>
-          <div class="price" data-base="24">$24 <span class="suffix">/ class</span></div>
-          <ul class="perks"><li>Any class track</li><li>24-hour booking window</li><li>Water station access</li></ul>
-          <a href="#contact" class="btn btn-glass" style="width:100%;">Book Drop-In</a>
-        </article>
-        <article class="card featured">
-          <span class="badge">Most Popular</span>
-          <h3>Unlimited Studio</h3>
-          <div class="price" data-base="149">$149 <span class="suffix">/ mo</span></div>
-          <ul class="perks"><li>Unlimited weekly classes</li><li>Priority waitlist</li><li>1 monthly guest pass</li></ul>
-          <a href="#contact" class="btn btn-accent" style="width:100%;">Start Unlimited</a>
-        </article>
-        <article class="card">
-          <span class="badge">10-Pack</span>
-          <h3>Class Bundle</h3>
-          <div class="price" data-base="195">$195 <span class="suffix">/ 10 classes</span></div>
-          <ul class="perks"><li>Shareable household credit</li><li>Valid 6 months</li><li>Switch tracks anytime</li></ul>
-          <a href="#contact" class="btn btn-glass" style="width:100%;">Get 10-Pack</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="section-head">
-        <span class="kicker">FAQ</span>
-        <h2>Common Questions</h2>
-      </div>
-      <div class="faq">
-        <details><summary>Do I need dance experience?</summary><p>No—classes include clear breakdowns and beginner progressions.</p></details>
-        <details><summary>What should I wear?</summary><p>Breathable athletic wear, clean indoor sneakers (or socks for Conditioning &amp; Flow), and water.</p></details>
-        <details><summary>Do you offer private groups?</summary><p>Yes—use the inquiry form below for team events, workshops, or coaching.</p></details>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="section-head">
-        <span class="kicker">Connect</span>
-        <h2>Reserve or Inquire</h2>
-      </div>
-      <div class="contact-grid">
-        <div class="card">
-          <form
-            id="inquiryForm"
-            action="https://formsubmit.co/info@arch-conceptsllc.com"
-            method="POST"
-          >
-            <input type="hidden" name="_subject" value="ARCH CONCEPTS, LLC — New Reserve / Inquiry" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="true" />
-            <input type="hidden" name="_next" id="formNext" value="" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-
-            <div class="row-2">
-              <input type="text" name="name" placeholder="Full Name" required />
-              <input type="email" name="email" placeholder="Email Address" required />
-            </div>
-            <div class="row-2">
-              <select name="program" id="programSelect" required>
-                <option value="" disabled selected>Select a Program</option>
-                <option value="Recreational Dance">Recreational Dance</option>
-                <option value="Dance Fitness">Dance Fitness</option>
-                <option value="Conditioning & Flow">Conditioning &amp; Flow</option>
-                <option value="Private Group">Private Group</option>
-              </select>
-              <input type="text" name="slot" id="slotInput" placeholder="Preferred Day / Time" />
-            </div>
-            <textarea name="message" rows="4" placeholder="Questions or goals..." required></textarea>
-            <button type="submit" class="btn btn-primary" id="submitBtn">Send Inquiry</button>
-            <div class="status-msg" id="statusMsg" role="status"></div>
-          </form>
+    <div id="mainContent">
+      <section class="hero">
+        <span class="eyebrow">Recreational Dance &amp; Fitness · Brea, CA</span>
+        <h1>Movement, Elevated.</h1>
+        <p>High-energy recreational dance, cardio dance fitness, and conditioning built for confidence, rhythm, and consistency—with zero audition pressure.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a Trial Class</a>
+          <a href="#schedule" class="btn btn-glass">View Schedule</a>
         </div>
-        <div class="info-stack">
+        <div class="stats">
+          <div class="stat"><strong>All Levels</strong><span>Beginner-friendly cues &amp; options</span></div>
+          <div class="stat"><strong>18+ / wk</strong><span>Evening &amp; weekend sessions</span></div>
+          <div class="stat"><strong>45–60 min</strong><span>Dance, cardio &amp; mobility</span></div>
+          <div class="stat"><strong>Unit 501</strong><span>700 E. Birch St, Brea, CA 92822</span></div>
+        </div>
+      </section>
+
+      <section id="programs">
+        <div class="section-head">
+          <span class="kicker">Programs</span>
+          <h2>Curated Tracks</h2>
+          <p>Start with one style or combine tracks throughout the week.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge">01</span>
+            <h3>Recreational Dance</h3>
+            <p>Welcoming choreography focused on musicality, groove, and clean foundations.</p>
+          </article>
+          <article class="card">
+            <span class="badge">02</span>
+            <h3>Dance Fitness</h3>
+            <p>Cardio-forward combos set to high-energy playlists for stamina and mood.</p>
+          </article>
+          <article class="card">
+            <span class="badge">03</span>
+            <h3>Conditioning &amp; Flow</h3>
+            <p>Mobility, core strength, and recovery to support fluid movement.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="schedule">
+        <div class="section-head">
+          <span class="kicker">Schedule</span>
+          <h2>Weekly Classes</h2>
+          <p>Filter by track or click Reserve to pre-fill your spot request.</p>
+        </div>
+        <div class="filters">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="Recreational Dance">Recreational Dance</button>
+          <button type="button" class="chip" data-filter="Dance Fitness">Dance Fitness</button>
+          <button type="button" class="chip" data-filter="Conditioning & Flow">Conditioning &amp; Flow</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Day &amp; Time</th><th>Class</th><th>Instructor</th><th>Level</th><th></th></tr>
+            </thead>
+            <tbody id="scheduleBody">
+              <tr data-category="Dance Fitness"><td>Mon · 6:00 PM</td><td>Pulse Groove Cardio</td><td>Maya Lin</td><td>All Levels</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Dance Fitness" data-slot="Mon 6:00 PM — Pulse Groove Cardio">Reserve</button></td></tr>
+              <tr data-category="Recreational Dance"><td>Tue · 7:00 PM</td><td>Foundations &amp; Footwork</td><td>Devon Brooks</td><td>Beginner Friendly</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Recreational Dance" data-slot="Tue 7:00 PM — Foundations &amp; Footwork">Reserve</button></td></tr>
+              <tr data-category="Conditioning & Flow"><td>Wed · 5:45 PM</td><td>Sculpt, Stretch &amp; Align</td><td>Elena Ortiz</td><td>All Levels</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Conditioning & Flow" data-slot="Wed 5:45 PM — Sculpt, Stretch &amp; Align">Reserve</button></td></tr>
+              <tr data-category="Recreational Dance"><td>Thu · 7:15 PM</td><td>Commercial &amp; Rhythm Lab</td><td>Devon Brooks</td><td>Open / Improvers</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Recreational Dance" data-slot="Thu 7:15 PM — Commercial &amp; Rhythm Lab">Reserve</button></td></tr>
+              <tr data-category="Dance Fitness"><td>Sat · 10:00 AM</td><td>Weekend Sweat &amp; Sound</td><td>Maya Lin</td><td>All Levels</td><td><button type="button" class="btn btn-glass btn-sm reserve-btn" data-program="Dance Fitness" data-slot="Sat 10:00 AM — Weekend Sweat &amp; Sound">Reserve</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="passes">
+        <div class="section-head">
+          <span class="kicker">Passes</span>
+          <h2>Flexible Access</h2>
+          <p><label><input type="checkbox" id="bundleToggle" /> Show 15% multi-month / bundle estimate</label></p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge">Drop-In</span>
+            <h3>Single Session</h3>
+            <div class="price" data-base="24">$24 <span class="suffix">/ class</span></div>
+            <ul class="perks"><li>Any class track</li><li>24-hour booking window</li><li>Water station access</li></ul>
+            <a href="#contact" class="btn btn-glass" style="width:100%;">Book Drop-In</a>
+          </article>
+          <article class="card featured">
+            <span class="badge">Most Popular</span>
+            <h3>Unlimited Studio</h3>
+            <div class="price" data-base="149">$149 <span class="suffix">/ mo</span></div>
+            <ul class="perks"><li>Unlimited weekly classes</li><li>Priority waitlist</li><li>1 monthly guest pass</li></ul>
+            <a href="#contact" class="btn btn-accent" style="width:100%;">Start Unlimited</a>
+          </article>
+          <article class="card">
+            <span class="badge">10-Pack</span>
+            <h3>Class Bundle</h3>
+            <div class="price" data-base="195">$195 <span class="suffix">/ 10 classes</span></div>
+            <ul class="perks"><li>Shareable household credit</li><li>Valid 6 months</li><li>Switch tracks anytime</li></ul>
+            <a href="#contact" class="btn btn-glass" style="width:100%;">Get 10-Pack</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="section-head">
+          <span class="kicker">FAQ</span>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Do I need dance experience?</summary><p>No—classes include clear breakdowns and beginner progressions.</p></details>
+          <details><summary>What should I wear?</summary><p>Breathable athletic wear, clean indoor sneakers (or socks for Conditioning &amp; Flow), and water.</p></details>
+          <details><summary>Do you offer private groups?</summary><p>Yes—use the inquiry form below for team events, workshops, or coaching.</p></details>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head">
+          <span class="kicker">Connect</span>
+          <h2>Reserve or Inquire</h2>
+        </div>
+        <div class="contact-grid">
           <div class="card">
-            <span class="info-label">Address</span>
-            <p>700 E. Birch St, Unit 501<br />Brea, CA 92822</p>
-            <a href="https://maps.google.com/?q=700+E.+Birch+St,+Unit+501,+Brea,+CA+92822" target="_blank" rel="noopener noreferrer" style="color:#fff;font-size:0.86rem;">Open in Google Maps</a>
+            <form
+              id="inquiryForm"
+              action="https://formsubmit.co/info@arch-conceptsllc.com"
+              method="POST"
+            >
+              <input type="hidden" name="_subject" value="ARCH CONCEPTS, LLC — New Reserve / Inquiry" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="true" />
+              <input type="hidden" name="_next" id="formNext" value="" />
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+              <div class="row-2">
+                <input type="text" name="name" placeholder="Full Name" required />
+                <input type="email" name="email" placeholder="Email Address" required />
+              </div>
+              <div class="row-2">
+                <select name="program" id="programSelect" required>
+                  <option value="" disabled selected>Select a Program</option>
+                  <option value="Recreational Dance">Recreational Dance</option>
+                  <option value="Dance Fitness">Dance Fitness</option>
+                  <option value="Conditioning & Flow">Conditioning &amp; Flow</option>
+                  <option value="Private Group">Private Group</option>
+                </select>
+                <input type="text" name="slot" id="slotInput" placeholder="Preferred Day / Time" />
+              </div>
+              <textarea name="message" rows="4" placeholder="Questions or goals..." required></textarea>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Send Inquiry</button>
+              <div class="status-msg" id="statusMsg" role="status"></div>
+            </form>
           </div>
-          <div class="card">
-            <span class="info-label">Email</span>
-            <p>info@arch-conceptsllc.com</p>
-          </div>
-          <div class="card">
-            <span class="info-label">Hours</span>
-            <p>Mon–Fri: 5:00 PM – 9:00 PM<br />Sat–Sun: 9:00 AM – 3:00 PM</p>
+          <div class="info-stack">
+            <div class="card">
+              <span class="info-label">Address</span>
+              <p>700 E. Birch St, Unit 501<br />Brea, CA 92822</p>
+              <a href="https://maps.google.com/?q=700+E.+Birch+St,+Unit+501,+Brea,+CA+92822" target="_blank" rel="noopener noreferrer" style="color:#fff;font-size:0.86rem;">Open in Google Maps</a>
+            </div>
+            <div class="card">
+              <span class="info-label">Email</span>
+              <p>info@arch-conceptsllc.com</p>
+            </div>
+            <div class="card">
+              <span class="info-label">Hours</span>
+              <p>Mon–Fri: 5:00 PM – 9:00 PM<br />Sat–Sun: 9:00 AM – 3:00 PM</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -364,9 +401,41 @@
   </footer>
 
   <script>
+    // Optional: set to 'https://www.arch-conceptsllc.com/thank-you' if you create a separate page.
+    const EXTERNAL_THANK_YOU_URL = '';
+
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     const headerLinks = document.querySelectorAll('#siteHeader a[href^="#"]');
+    const mainContent = document.getElementById('mainContent');
+    const thankYouView = document.getElementById('thankYouView');
+    const thankYouSummary = document.getElementById('thankYouSummary');
+
+    function showThankYouView(details) {
+      const safeName = details.name ? `<div><strong>Name:</strong> ${escapeHtml(details.name)}</div>` : '';
+      const safeProgram = details.program ? `<div><strong>Program:</strong> ${escapeHtml(details.program)}</div>` : '';
+      const safeSlot = details.slot ? `<div><strong>Preferred Time:</strong> ${escapeHtml(details.slot)}</div>` : '';
+      thankYouSummary.innerHTML = `
+        ${safeName}
+        ${safeProgram}
+        ${safeSlot}
+        <div><strong>Studio:</strong> 700 E. Birch St, Unit 501, Brea, CA 92822</div>
+      `;
+      mainContent.style.display = 'none';
+      thankYouView.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideThankYouView() {
+      thankYouView.classList.remove('active');
+      mainContent.style.display = '';
+    }
+
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value;
+      return div.innerHTML;
+    }
 
     menuToggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
@@ -379,12 +448,24 @@
         const targetEl = targetId === '#top' ? document.body : document.querySelector(targetId);
         if (!targetEl) return;
         e.preventDefault();
+        hideThankYouView();
         headerLinks.forEach((a) => a.classList.remove('active-link'));
         link.classList.add('active-link');
         targetEl.scrollIntoView({ behavior: 'smooth' });
         navLinks.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    document.getElementById('backToSiteBtn').addEventListener('click', () => {
+      hideThankYouView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('sendAnotherBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      hideThankYouView();
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
 
     document.querySelectorAll('.chip').forEach((chip) => {
@@ -400,6 +481,7 @@
 
     document.querySelectorAll('.reserve-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        hideThankYouView();
         document.getElementById('programSelect').value = btn.dataset.program;
         document.getElementById('slotInput').value = btn.dataset.slot;
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
@@ -424,13 +506,21 @@
     const statusMsg = document.getElementById('statusMsg');
     const formNext = document.getElementById('formNext');
 
-    if (window.location.protocol.startsWith('http')) {
-      formNext.value = `${window.location.origin}${window.location.pathname}?submitted=1#contact`;
+    const redirectTarget = EXTERNAL_THANK_YOU_URL ||
+      (window.location.protocol.startsWith('http')
+        ? `${window.location.origin}${window.location.pathname}?submitted=1#thank-you`
+        : '');
+    if (redirectTarget) {
+      formNext.value = redirectTarget;
     }
 
-    if (new URLSearchParams(window.location.search).get('submitted') === '1') {
-      statusMsg.classList.remove('error');
-      statusMsg.textContent = 'Inquiry sent! Check info@arch-conceptsllc.com (and confirm FormSubmit activation on first submission).';
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('submitted') === '1' && !EXTERNAL_THANK_YOU_URL) {
+      showThankYouView({
+        name: params.get('name') || '',
+        program: params.get('program') || '',
+        slot: params.get('slot') || ''
+      });
     }
 
     inquiryForm.addEventListener('submit', async (e) => {
@@ -458,11 +548,22 @@
           throw new Error(data.message || 'Submission failed');
         }
 
-        statusMsg.textContent =
-          `Inquiry sent for ${payload.name} (${payload.program}) to info@arch-conceptsllc.com.`;
         inquiryForm.reset();
+        if (EXTERNAL_THANK_YOU_URL) {
+          window.location.assign(EXTERNAL_THANK_YOU_URL);
+          return;
+        }
+        showThankYouView(payload);
       } catch (err) {
         if (window.location.protocol.startsWith('http')) {
+          if (redirectTarget) {
+            const url = new URL(redirectTarget);
+            url.searchParams.set('submitted', '1');
+            url.searchParams.set('name', payload.name || '');
+            url.searchParams.set('program', payload.program || '');
+            url.searchParams.set('slot', payload.slot || '');
+            formNext.value = url.toString();
+          }
           inquiryForm.submit();
           return;
         }
