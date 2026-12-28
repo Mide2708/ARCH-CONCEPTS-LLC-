@@ -309,7 +309,7 @@
         <div class="card">
           <form
             id="inquiryForm"
-            action="https://formsubmit.co/info@archconceptsllc.com"
+            action="https://formsubmit.co/info@arch-conceptsllc.com"
             method="POST"
           >
             <input type="hidden" name="_subject" value="ARCH CONCEPTS, LLC — New Reserve / Inquiry" />
@@ -345,7 +345,7 @@
           </div>
           <div class="card">
             <span class="info-label">Email</span>
-            <p>info@archconceptsllc.com</p>
+            <p>info@arch-conceptsllc.com</p>
           </div>
           <div class="card">
             <span class="info-label">Hours</span>
@@ -430,7 +430,7 @@
 
     if (new URLSearchParams(window.location.search).get('submitted') === '1') {
       statusMsg.classList.remove('error');
-      statusMsg.textContent = 'Inquiry sent! Check info@archconceptsllc.com (and confirm FormSubmit activation on first submission).';
+      statusMsg.textContent = 'Inquiry sent! Check info@arch-conceptsllc.com (and confirm FormSubmit activation on first submission).';
     }
 
     inquiryForm.addEventListener('submit', async (e) => {
@@ -444,7 +444,7 @@
       const payload = Object.fromEntries(formData.entries());
 
       try {
-        const res = await fetch('https://formsubmit.co/ajax/info@archconceptsllc.com', {
+        const res = await fetch('https://formsubmit.co/ajax/info@arch-conceptsllc.com', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -459,7 +459,7 @@
         }
 
         statusMsg.textContent =
-          `Inquiry sent for ${payload.name} (${payload.program}) to info@archconceptsllc.com.`;
+          `Inquiry sent for ${payload.name} (${payload.program}) to info@arch-conceptsllc.com.`;
         inquiryForm.reset();
       } catch (err) {
         if (window.location.protocol.startsWith('http')) {
